@@ -1,0 +1,5 @@
+﻿Mẫu,Giai đoạn,Đốm sáng (Fragments),Diện tích đốm lớn nhất (px),Năng lượng DWT tần số cao,Mật độ Frangi Ridge,Độ phản hồi Gabor,Thời gian trích xuất đặc trưng (s),Tổng thời gian/ảnh (s),Điểm số CNN (0-1)
+sample_Đo_1_IMG_2198.JPG,Đợt 1 (Tươi / Căng bóng),15,18.0,0.178,0.0506,0.3842,2.73,3.16,0.3842
+sample_Đo_2_IMG_3720.JPG,Đợt 2 (Chớm nhăn),18,8.0,0.2644,0.0682,0.4519,2.84,2.97,0.512
+sample_Đo_3_IMG_3878.JPG,Đợt 3 (Nhăn rõ rệt),11,3.0,0.2401,0.0381,0.4011,2.77,2.89,0.6784
+sample_Đo_4_IMG_4614.JPG,Đợt 4 (Nhăn sâu / Teo tóp),11,5.0,0.1917,0.0555,0.3956,2.76,2.88,0.8415

@@ -1,0 +1,11 @@
+﻿Tiêu chí Đánh giá,Mô hình 10 Lớp (Sinh Lý Sau Thu Hoạch),Mô hình 5 Lớp (Thương Mại Xuất Khẩu)
+Số lượng lớp phân loại (Classes),10 Phân lớp (Bước nhảy 10%),5 Phân lớp (Bước nhảy 20%)
+Độ chính xác tuyệt đối (Top-1 Exact Acc),99.53%,99.84%
+Độ chính xác lân cận (Adjacent Off-by-1 Acc),99.84%,100.00%
+Sai số độ chín liên tục (Continuous MAE),0.89%,4.79%
+Chỉ số cân bằng Macro F1-Score,99.54%,99.87%
+Tổng hàm mất mát hỗn hợp (Compound LDL Loss),0.4065,0.2654
+Khoảng cách phân bố KL-Divergence,0.3584,0.0251
+Khoảng cách dịch chuyển Wasserstein (EMD),0.0072,0.0019
+Số epoch hội tụ tối ưu (Best Epoch),Epoch 32/34,Epoch 17/34
+Ứng dụng Nghiên cứu Khoa học,Đánh giá sinh lý biến đổi sắc tố vi mô ranh giới mờ,Phân loại thương phẩm tốc độ cao trong dây chuyền đóng gói

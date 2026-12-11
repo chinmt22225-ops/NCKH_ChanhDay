@@ -1,0 +1,94 @@
+{
+  "done_folders": [
+    "20-30",
+    "90-100",
+    "70-80",
+    "80-90",
+    "0-10",
+    "60-70",
+    "Đo lần 2",
+    "30-40",
+    "10-20",
+    "50-60",
+    "40-50"
+  ],
+  "folder_reports": [
+    {
+      "folder": "0-10",
+      "total_jpg": 84,
+      "saved": 10,
+      "skipped_no_detection": 74,
+      "errors": 0
+    },
+    {
+      "folder": "10-20",
+      "total_jpg": 96,
+      "saved": 0,
+      "skipped_no_detection": 96,
+      "errors": 0
+    },
+    {
+      "folder": "20-30",
+      "total_jpg": 104,
+      "saved": 0,
+      "skipped_no_detection": 104,
+      "errors": 0
+    },
+    {
+      "folder": "30-40",
+      "total_jpg": 35,
+      "saved": 0,
+      "skipped_no_detection": 35,
+      "errors": 0
+    },
+    {
+      "folder": "40-50",
+      "total_jpg": 93,
+      "saved": 0,
+      "skipped_no_detection": 93,
+      "errors": 0
+    },
+    {
+      "folder": "50-60",
+      "total_jpg": 42,
+      "saved": 0,
+      "skipped_no_detection": 42,
+      "errors": 0
+    },
+    {
+      "folder": "60-70",
+      "total_jpg": 42,
+      "saved": 0,
+      "skipped_no_detection": 42,
+      "errors": 0
+    },
+    {
+      "folder": "70-80",
+      "total_jpg": 12,
+      "saved": 0,
+      "skipped_no_detection": 12,
+      "errors": 0
+    },
+    {
+      "folder": "80-90",
+      "total_jpg": 66,
+      "saved": 0,
+      "skipped_no_detection": 66,
+      "errors": 0
+    },
+    {
+      "folder": "90-100",
+      "total_jpg": 65,
+      "saved": 0,
+      "skipped_no_detection": 65,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2",
+      "total_jpg": 319,
+      "saved": 0,
+      "skipped_no_detection": 319,
+      "errors": 0
+    }
+  ]
+}

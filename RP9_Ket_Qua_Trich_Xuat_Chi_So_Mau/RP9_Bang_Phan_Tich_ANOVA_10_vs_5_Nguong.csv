@@ -1,0 +1,11 @@
+﻿Hệ_Ngưỡng,Đặc_Trưng,SS_Between,df_Between,MS_Between,SS_Within,df_Within,MS_Within,F_Statistic,p_value,Eta_Squared_η²,Mức_Ý_Nghĩa,Kết_Luận
+10 Ngưỡng Độ Chín,Chỉ số màu (CCI),35362.41,9,3929.16,2416.53,96,25.17,156.091,2.99e-53,0.936,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+10 Ngưỡng Độ Chín,Chiều rộng CR (mm),705.44,9,78.38,1407.51,96,14.66,5.3461,6.53e-06,0.3339,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+10 Ngưỡng Độ Chín,Chiều cao Height (mm),623.97,9,69.33,1426.65,96,14.86,4.6652,3.89e-05,0.3043,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+10 Ngưỡng Độ Chín,Thể tích Volume (mL),27814.81,9,3090.53,65133.34,96,678.47,4.5551,5.20e-05,0.2993,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+10 Ngưỡng Độ Chín,Diện tích bề mặt (cm²),4683.58,9,520.4,11026.06,96,114.85,4.5309,5.55e-05,0.2981,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+5 Ngưỡng Thương Mại,Chỉ số màu (CCI),34762.28,4,8690.57,3016.65,101,29.87,290.9672,1.74e-54,0.9201,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+5 Ngưỡng Thương Mại,Chiều rộng CR (mm),557.43,4,139.36,1555.52,101,15.4,9.0485,2.75e-06,0.2638,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+5 Ngưỡng Thương Mại,Chiều cao Height (mm),450.34,4,112.58,1600.28,101,15.84,7.1056,4.41e-05,0.2196,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+5 Ngưỡng Thương Mại,Thể tích Volume (mL),20658.07,4,5164.52,72290.08,101,715.74,7.2156,3.75e-05,0.2223,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)
+5 Ngưỡng Thương Mại,Diện tích bề mặt (cm²),3559.82,4,889.95,12149.82,101,120.3,7.3981,2.88e-05,0.2266,***,Khác biệt cực kỳ có ý nghĩa (p < 0.001)

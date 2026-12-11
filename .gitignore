@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+
+# Temporary / cache folders
+temp_drive_check/
+temp_drive_nguong/
+temp_gdown_test/
+
+# Large datasets & pretrained weights (stored on Google Drive)
+Chanh_Day_Preprocessing/
+Chanh_Day_Standard/
+Chanh_Day_Standard_Cropped_1024/
+Drive_Data_Roboflow/
+Image/
+Ảnh Chanh Dây/
+models_pretrained/
+*.pth
+*.pt
+*.ckpt
+*.onnx

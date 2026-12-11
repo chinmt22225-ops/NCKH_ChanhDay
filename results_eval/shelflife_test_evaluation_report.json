@@ -1,0 +1,7 @@
+{
+  "test_top1_accuracy": 98.68421052631578,
+  "test_adjacent_accuracy": 100.0,
+  "test_mae": 0.013157894736842105,
+  "test_qwk": 0.9942424242424243,
+  "num_test_samples": 76
+}

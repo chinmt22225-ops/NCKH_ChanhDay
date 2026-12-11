@@ -1,0 +1,14 @@
+% --- BẢNG ĐỐI SÁNH HIỆU NĂNG MÔ HÌNH CONTINUOUS LDL CHO BÀI BÁO NCKH ---
+\begin{table}[htbp]
+\centering
+\caption{Hiệu năng mô hình Continuous Dynamic LDL Dual-Stream EfficientNet-V2-S trên toàn bộ tập quả chanh dây RP9.}
+\label{tab:ldl_performance}
+\begin{tabular}{lccccccc}
+\hline
+\textbf{Kịch bản Thử nghiệm} & \textbf{Số lớp} & \textbf{Top-1 Acc (\%)} & \textbf{Off-by-1 Acc (\%)} & \textbf{MAE (\%)} & \textbf{Macro F1 (\%)} & \textbf{Loss} & \textbf{Ứng dụng} \\
+\hline
+10 Ngưỡng (Bước 10\%) & 10 & 99.53\% & 99.84\% & 0.89\% & 99.54\% & 0.4065 & Sinh lý nông sản \\
+5 Ngưỡng (Bước 20\%)  & 5  & \textbf{99.84\%} & \textbf{100.00\%} & \textbf{4.79\%} & \textbf{99.87\%} & \textbf{0.2654} & Thương mại công nghiệp \\
+\hline
+\end{tabular}
+\end{table}

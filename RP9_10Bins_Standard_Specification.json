@@ -1,0 +1,129 @@
+{
+  "project_name": "RP9 Passion Fruit Ripeness 10-Class Classification Standard",
+  "version": "4.0",
+  "methodology": "4-Pigment Decomposition (Chlorophyll, Carotenoid, Red Anthocyanin, Deep Purple Anthocyanin)",
+  "four_pigment_definitions": {
+    "green_chlorophyll": {
+      "name": "Màu xanh",
+      "description": "Sắc tố diệp lục xanh lá",
+      "color_rules": "a* < -3.5 hoặc (H in [35, 90] và a* < 1.0)"
+    },
+    "yellow_orange_carotenoid": {
+      "name": "Vàng/cam",
+      "description": "Sắc tố Carotenoid / Flavonoid chuyển tiếp",
+      "color_rules": "b* >= 8.0, a* in [-3.5, 8.0], H in [18, 35]"
+    },
+    "red_anthocyanin": {
+      "name": "Màu đỏ",
+      "description": "Sắc tố Anthocyanin đỏ tươi / đỏ gạch",
+      "color_rules": "a* in [8.0, 26.0] hoặc (a* >= 3.0 và (H <= 18 hoặc H >= 170) và S >= 50)"
+    },
+    "purple_deep_anthocyanin": {
+      "name": "Đỏ tím / Tím sẫm",
+      "description": "Sắc tố Anthocyanin tím đỏ đậm, tím sẫm bão hòa",
+      "color_rules": "a* >= 26.0 hoặc (a* >= 20.0 và b* < 18.0) hoặc (a* >= 18.0 và (H <= 8 hoặc H >= 140) và b* < 22.0)"
+    }
+  },
+  "expert_classification_table": {
+    "1": {
+      "bin_code": "01_Ripeness_00_10",
+      "ripeness_range": "0–10%",
+      "green_range": ">90%",
+      "yellow_orange_range": "<10%",
+      "red_range": "~0%",
+      "purple_range": "~0%",
+      "overall_description": "Xanh đậm/gần như hoàn toàn xanh",
+      "reference_profile": {"g": 95.0, "y": 5.0, "r": 0.0, "p": 0.0}
+    },
+    "2": {
+      "bin_code": "02_Ripeness_10_20",
+      "ripeness_range": "10–20%",
+      "green_range": "70–90%",
+      "yellow_orange_range": "10–25%",
+      "red_range": "<5%",
+      "purple_range": "~0%",
+      "overall_description": "Xanh vẫn áp đảo, bắt đầu vàng hóa",
+      "reference_profile": {"g": 80.0, "y": 17.5, "r": 2.5, "p": 0.0}
+    },
+    "3": {
+      "bin_code": "03_Ripeness_20_30",
+      "ripeness_range": "20–30%",
+      "green_range": "50–70%",
+      "yellow_orange_range": "20–40%",
+      "red_range": "5–15%",
+      "purple_range": "<5%",
+      "overall_description": "Xanh + vàng, bắt đầu xuất hiện đỏ",
+      "reference_profile": {"g": 60.0, "y": 30.0, "r": 8.0, "p": 2.0}
+    },
+    "4": {
+      "bin_code": "04_Ripeness_30_40",
+      "ripeness_range": "30–40%",
+      "green_range": "35–50%",
+      "yellow_orange_range": "20–35%",
+      "red_range": "15–30%",
+      "purple_range": "<10%",
+      "overall_description": "Xanh giảm, đỏ/cam bắt đầu rõ",
+      "reference_profile": {"g": 42.5, "y": 27.5, "r": 22.5, "p": 7.5}
+    },
+    "5": {
+      "bin_code": "05_Ripeness_40_50",
+      "ripeness_range": "40–50%",
+      "green_range": "20–35%",
+      "yellow_orange_range": "15–30%",
+      "red_range": "25–40%",
+      "purple_range": "5–15%",
+      "overall_description": "Đỏ bắt đầu trở thành màu nổi bật",
+      "reference_profile": {"g": 27.5, "y": 22.5, "r": 32.5, "p": 17.5}
+    },
+    "6": {
+      "bin_code": "06_Ripeness_50_60",
+      "ripeness_range": "50–60%",
+      "green_range": "10–25%",
+      "yellow_orange_range": "10–25%",
+      "red_range": "30–45%",
+      "purple_range": "10–25%",
+      "overall_description": "Đỏ chiếm ưu thế, tím bắt đầu tăng",
+      "reference_profile": {"g": 17.5, "y": 17.5, "r": 37.5, "p": 27.5}
+    },
+    "7": {
+      "bin_code": "07_Ripeness_60_70",
+      "ripeness_range": "60–70%",
+      "green_range": "5–15%",
+      "yellow_orange_range": "5–20%",
+      "red_range": "30–45%",
+      "purple_range": "20–35%",
+      "overall_description": "Đỏ/tím chiếm phần lớn",
+      "reference_profile": {"g": 10.0, "y": 12.5, "r": 37.5, "p": 40.0}
+    },
+    "8": {
+      "bin_code": "08_Ripeness_70_80",
+      "ripeness_range": "70–80%",
+      "green_range": "<10%",
+      "yellow_orange_range": "5–15%",
+      "red_range": "25–40%",
+      "purple_range": "40–55%",
+      "overall_description": "Tím/đỏ gần như toàn bộ",
+      "reference_profile": {"g": 5.0, "y": 10.0, "r": 32.5, "p": 52.5}
+    },
+    "9": {
+      "bin_code": "09_Ripeness_80_90",
+      "ripeness_range": "80–90%",
+      "green_range": "<5%",
+      "yellow_orange_range": "5–15%",
+      "red_range": "20–35%",
+      "purple_range": "50–70%",
+      "overall_description": "Tím/đỏ rất rõ, xanh gần như biến mất",
+      "reference_profile": {"g": 2.5, "y": 10.0, "r": 27.5, "p": 60.0}
+    },
+    "10": {
+      "bin_code": "10_Ripeness_90_100",
+      "ripeness_range": "90–100%",
+      "green_range": "~0–3%",
+      "yellow_orange_range": "0–10%",
+      "red_range": "15–30%",
+      "purple_range": "60–85%+",
+      "overall_description": "Tím/đỏ sẫm gần như toàn bộ bề mặt",
+      "reference_profile": {"g": 1.0, "y": 5.0, "r": 20.0, "p": 74.0}
+    }
+  }
+}

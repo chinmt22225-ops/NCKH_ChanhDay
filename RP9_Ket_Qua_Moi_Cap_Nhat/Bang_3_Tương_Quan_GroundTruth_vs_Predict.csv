@@ -1,0 +1,4 @@
+﻿Thông số Hình thái học,Đơn vị,Ground Truth (Mean ± Std),Dự đoán CV (Mean ± Std),Hệ số Pearson r,Hệ số Xác định R²,p-value,Sai số Tuyệt đối MAE,Sai số Toàn phương RMSE,Sai số Tương đối MAPE (%)
+Chiều rộng (CR),mm,60.19 ± 3.76,60.19 ± 3.25,0.8638,0.7461,9.96e-33,1.46,1.89,2.47%
+Chiều cao (Height),mm,62.50 ± 3.94,62.50 ± 3.76,0.9526,0.9075,1.46e-55,0.92,1.19,1.48%
+Thể tích (Volume),mL,120.96 ± 26.31,120.96 ± 22.72,0.8637,0.7459,1.03e-32,9.87,13.2,8.13%

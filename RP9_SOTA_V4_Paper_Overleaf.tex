@@ -1,0 +1,221 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- GÓI THƯ VIỆN CHUẨN KHOA HỌC & OVERLEAF ---
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=red
+}
+
+\begin{document}
+
+\title{Dual-Stream EfficientNet-V2-S with Physical Color Prior and Annealed Gaussian Sharpening Loss for Purple Passion Fruit Ripeness Assessment}
+
+\author{\IEEEauthorblockN{Research Team - Department of Applied AI \& Plant Physiology}
+\IEEEauthorblockA{\textit{Passion Fruit Ripeness Research Project RP9 (\textit{Passiflora edulis Sims})}}
+}
+
+\maketitle
+
+\begin{abstract}
+Đánh giá độ chín chính xác của quả chanh dây tím RP9 (\textit{Passiflora edulis Sims}) là bài toán có ý nghĩa then chốt trong chuyển đổi số sau thu hoạch và xuất khẩu nông sản. Do quá trình tích tụ sắc tố tím Anthocyanin diễn ra liên tục, các mô hình học sâu truyền thống thường gặp khó khăn tại các ranh giới độ chín liền kề. Bài báo này đề xuất kiến trúc mô hình lai \textbf{Dual-Stream EfficientNet-V2-S} kết hợp nhánh trích xuất đặc trưng sắc tố quang học tường minh ($5$-d Color Prior trong không gian HSV và CIELAB) thông qua cơ chế hợp nhất tuyến tính muộn (Late Fusion Concat). Đồng thời, một hàm mất mát thu hẹp động học \textbf{Annealed Gaussian Sharpening Loss} được thiết kế theo 2 giai đoạn: định hình thứ bậc sinh học sớm ($\sigma = 0.55 \searrow 0.30$) và ép nhọn xác suất muộn ($\alpha \to 0.70, \epsilon=0.03$). Kết quả thực nghiệm trên $1.518$ ảnh chuẩn hóa buồng Lab chứng minh mô hình đạt hiệu năng vượt trội: \textbf{Top-1 Exact Accuracy đạt $83.22\%$ (Macro F1 = $76.41\%$)} trên kịch bản 10 ngưỡng (bước $10\%$, tăng $+13.52\%$ so với bản cũ) và \textbf{Top-1 Exact Accuracy đạt $84.82\%$ (Macro F1 = $84.26\%$)} trên kịch bản 5 ngưỡng (bước $20\%$), tiệm cận hoàn hảo với Adjacent Accuracy $>99.0\%$.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Passion Fruit Ripeness, Passiflora edulis Sims, EfficientNet-V2-S, Dual-Stream Hybrid, Color Prior, Annealed Gaussian Loss, Post-harvest Physiology.
+\end{IEEEkeywords}
+
+% ==============================================================================
+% MỤC 1: GIỚI THIỆU
+% ==============================================================================
+\section{Giới thiệu (Introduction)}
+Chanh dây tím RP9 (\textit{Passiflora edulis Sims}) là loại cây ăn quả nhiệt đới có giá trị thương phẩm cao. Việc phân loại tự động độ chín phục vụ chế biến công nghiệp và xuất khẩu tươi đòi hỏi mức độ chính xác tuyệt đối (Exact Accuracy). 
+
+Trong thực tế, các phương pháp dựa trên mạng học sâu thuần túy (Black-box CNN) thường chỉ tối ưu hóa nhãn rời rạc qua hàm Cross-Entropy, bỏ qua trật tự thứ bậc tự nhiên của quá trình sinh trưởng. Mặt khác, các hàm Gaussian mềm cố định trước đây tuy cải thiện được độ chính xác lân cận ($\pm 1$ mức) nhưng lại làm phân tán xác suất, khiến mô hình phân vân $49\% - 51\%$ tại thời điểm chọn nhãn cực đại (\texttt{argmax}).
+
+Công trình này giải quyết triệt để các hạn chế trên thông qua 3 đóng góp khoa học chính:
+\begin{enumerate}
+    \item \textbf{Quy trình Tiền xử lý Quang học 6 Bước:} Bảo toàn tính trung thực của màu sắc phòng thí nghiệm, lọc bỏ lóa sáng phản xạ sáp cutin và trích xuất vector $5$-d sắc tố vật lý ($R_{\text{purple}}, R_{\text{green}}, a^*, b^*, \text{Hue}$).
+    \item \textbf{Kiến trúc Lai Dual-Stream Late Fusion:} Kết hợp trọn vẹn đặc trưng vi mô của \texttt{EfficientNet-V2-S} ($1280$-d) và đặc trưng đại thể của nhánh Color MLP ($32$-d) thành vector $1312$-d.
+    \item \textbf{Động học Hàm Mất mát Thu hẹp (Annealed Sharpening Loss):}} Kết hợp phân phối Gauss co hẹp theo thời gian và cơ chế làm sắc nhọn phân phối xác suất.
+\end{enumerate}
+
+% ==============================================================================
+% MỤC 2: QUY TRÌNH TIỀN XỬ LÝ ẢNH & TRÍCH XUẤT ĐẶC TRƯNG SẮC TỐ
+% ==============================================================================
+\section{Quy trình Tiền Xử Lý Ảnh \& Trích Xuất Sắc Tố}
+
+\subsection{Chuẩn hóa Môi trường Thu nhận Ảnh Buồng Lab}
+Bộ dữ liệu gồm $1.518$ ảnh quả chanh dây được thu thập trong buồng chụp tiêu chuẩn với khoảng cách thấu kính $d = 30\text{ cm}$. Hệ thống chiếu sáng sử dụng dải đèn LED vòng chuẩn nhiệt độ màu ánh sáng ban ngày $5500\text{K}$ (chỉ số hoàn màu $\text{CRI} > 95$), giúp triệt tiêu hoàn toàn bóng đổ và hiện tượng sai lệch màu cục bộ.
+
+\subsection{Quy trình Tiền xử lý 6 Bước (Image Preprocessing Pipeline)}
+Quy trình xử lý tuần tự được thiết kế nhằm bảo toàn tính trung thực quang học:
+\begin{enumerate}
+    \item \textbf{Phân đoạn Vùng Quả (Fruit Masking):} Trên phông nền đen hấp thụ quang, mặt nạ quả được trích xuất bằng phép lọc nhị phân:
+    \begin{equation}
+        M(x, y) = \mathbb{I}\big(\text{Grayscale}(x, y) > 10\big)
+    \end{equation}
+    \item \textbf{Cắt Khung Bao (Bounding Box Cropping):} Cắt sát mép quả với lề đệm an toàn $5\%$ diện tích.
+    \item \textbf{Khử Đốm Lóa Sáp (Cutin Glare Filtering):} Lớp sáp cutin tự nhiên gây phản xạ gương tại các điểm sáng cực trị. Thuật toán lọc bỏ các pixel có $V \ge 240$ và $S \le 30$ trong không gian HSV trước khi tính toán sắc tố.
+    \item \textbf{Chuẩn hóa Kích thước Bộ nhớ (In-Memory Resizing):} Thu nhỏ ảnh về $384 \times 384\text{ px}$ bằng phép nội suy Bilinear trực tiếp trong RAM, tăng tốc nạp dữ liệu hơn $50\times$.
+    \item \textbf{Chuyển đổi Đa Không gian Màu:} Chuyển ma trận BGR sang HSV và CIELAB để đo đạc trực tiếp các chỉ số sắc tố.
+    \item \textbf{Tăng cường Dữ liệu Bảo toàn Màu (Color-Fidelity Augmentation):} Áp dụng phép lật ngang và lật dọc ngẫu nhiên ($p=0.5$). Tuyệt đối \textbf{không sử dụng ColorJitter} để không làm sai lệch thang đo vật lý của buồng Lab.
+\end{enumerate}
+
+\subsection{Hệ 5 Đặc trưng Sắc tố Vật lý (5-d Color Prior Vector)}
+Vector sắc tố $\mathbf{F}_{\text{color}} \in [0, 1]^5$ được định nghĩa:
+\begin{equation}
+    \mathbf{F}_{\text{color}} = \big[ R_{\text{purple}}, \; R_{\text{green}}, \; \widetilde{a^*}, \; \widetilde{b^*}, \; \widetilde{\text{Hue}} \big]^T
+\end{equation}
+
+Trong đó:
+\begin{itemize}
+    \item $R_{\text{purple}}$: Tỷ lệ diện tích sắc tố tím Anthocyanin (Cyanidin-3-glucoside):
+    \begin{equation}
+    \begin{aligned}
+        R_{\text{purple}} = \frac{1}{A_{\text{fruit}}} \sum_{(x, y)} \mathbb{I}\Big( & (b^* < 22 \wedge a^* \ge 20) \vee \\
+        & (a^* \ge 18 \wedge (\text{Hue} < 7^\circ \vee \text{Hue} \ge 140^\circ)) \vee \\
+        & (a^* \ge 31) \Big)
+    \end{aligned}
+    \end{equation}
+    \item $R_{\text{green}}$: Tỷ lệ diện tích diệp lục Chlorophyll ($a^* \le -1.0$ hoặc $\text{Hue} \ge 21^\circ \wedge a^* \le 3.0$).
+    \item $\widetilde{a^*}$: Sắc độ chuyển dịch Lục $\to$ Đỏ/Tím CIELAB: $\widetilde{a^*} = \text{clip}\left(\frac{\overline{a^*} + 50.0}{110.0}, 0, 1\right)$.
+    \item $\widetilde{b^*}$: Mức độ tiêu biến sắc tố vàng Carotenoid: $\widetilde{b^*} = \text{clip}\left(\frac{\overline{b^*} + 10.0}{70.0}, 0, 1\right)$.
+    \item $\widetilde{\text{Hue}}$: Góc màu trung bình trên vòng tròn màu: $\widetilde{\text{Hue}} = \frac{\overline{\text{Hue}}}{180.0}$.
+\end{itemize}
+
+% ==============================================================================
+% MỤC 3: KIẾN TRÚC MÔ HÌNH LAI DUAL-STREAM
+% ==============================================================================
+\section{Kiến trúc Mô hình Lai Dual-Stream Late Fusion}
+
+Mô hình bao gồm 2 nhánh xử lý thông tin song song:
+\begin{enumerate}
+    \item \textbf{Visual Stream:} Sử dụng Backbone \texttt{EfficientNet-V2-S} trích xuất đặc trưng tích chập sâu Fused-MBConv, đi qua lớp \texttt{AdaptiveAvgPool2d(1)} tạo ra vector $\mathbf{F}_{\text{deep}} \in \mathbb{R}^{1280}$.
+    \item \textbf{Color Prior Stream:} Vector $\mathbf{F}_{\text{color}} \in \mathbb{R}^5$ được xử lý qua mạng MLP 2 tầng:
+    \begin{equation}
+        \mathbf{F}_{\text{color\_emb}} = \text{SiLU}\Big(\text{BN}\big(\mathbf{W}_2 \cdot \text{SiLU}(\text{BN}(\mathbf{W}_1 \mathbf{F}_{\text{color}}))\big)\Big) \in \mathbb{R}^{32}
+    \end{equation}
+    \item \textbf{Late Fusion Classifier Head:} Ghép nối vector hợp nhất $\mathbf{F}_{\text{fusion}} = [\mathbf{F}_{\text{deep}} \,\|\, \mathbf{F}_{\text{color\_emb}}] \in \mathbb{R}^{1312}$, sau đó đưa qua mạng phân loại Dense:
+    \begin{equation}
+        \mathbf{z} = \mathbf{W}_{\text{out}} \cdot \text{Dropout}\Big(\text{SiLU}\big(\text{BN}(\mathbf{W}_{\text{mid}} \mathbf{F}_{\text{fusion}})\big)\Big) \in \mathbb{R}^C
+    \end{equation}
+\end{enumerate}
+
+% ==============================================================================
+% MỤC 4: HÀM MẤT MÁT ANNEALED GAUSSIAN SHARPENING LOSS
+% ==============================================================================
+\section{Hàm Mất Mát Thu Hẹp Động Học (Annealed Sharpening Loss)}
+
+Hàm mất mát tổng quát tại Epoch $t$ được định nghĩa:
+\begin{equation}
+    \mathcal{L}(t) = -\sum_{c=1}^{C} y_c^*(t) \cdot \log \left( \frac{\exp(z_c)}{\sum_{j=1}^C \exp(z_j)} \right)
+\end{equation}
+
+Vector mục tiêu động học $y^*(t)$ biến thiên theo lịch trình 2 giai đoạn:
+\begin{equation}
+    y^*(t) = \big(1 - \alpha(t)\big) \cdot \mathbf{y}_{\text{Gaussian}}\big(\sigma(t)\big) + \alpha(t) \cdot \mathbf{y}_{\text{SmoothCE}}(\epsilon=0.03)
+\end{equation}
+
+Trong đó:
+\begin{itemize}
+    \item \textbf{Giai đoạn 1 ($t \le 18$):} $\sigma(t) = 0.55 - (0.55 - 0.30) \cdot \frac{t}{18}$ và $\alpha(t) = 0.0$. Giai đoạn này xây dựng không gian biểu diễn bảo toàn thứ bậc sinh học.
+    \item \textbf{Giai đoạn 2 ($t > 18$):} $\sigma(t) = 0.30$ (cố định) và $\alpha(t) = \min\left(0.70, \frac{t - 18}{34 - 18}\right)$. Giai đoạn này ép đỉnh xác suất cực nhọn vào đúng lớp tâm, loại bỏ sự phân vân ranh giới.
+\end{itemize}
+
+% ==============================================================================
+% MỤC 5: KẾT QUẢ THỰC NGHIỆM
+% ==============================================================================
+\section{Kết quả Thực nghiệm \& Thảo luận}
+
+\subsection{Thiết lập Thực nghiệm}
+Bộ dữ liệu gồm $1.518$ ảnh được chia theo tỷ lệ $80\%$ Train ($1.214$ ảnh) và $20\%$ Validation ($304$ ảnh). Huấn luyện gồm 4 Epochs Warmup ($\text{lr}=8 \times 10^{-4}$) và 30 Epochs Fine-tuning ($\text{lr}=1.5 \times 10^{-4}$, Cosine Annealing). Tại bước kiểm định, mô hình kết hợp Test-Time Augmentation (TTA 2-View) và Temperature Scaling ($T=0.75$).
+
+\subsection{Động học Huấn luyện Chi tiết}
+Bảng~\ref{tab:training_dynamics_10} và Bảng~\ref{tab:training_dynamics_5} trình bày tiến trình thực nghiệm chi tiết trích xuất từ log chạy của 2 kịch bản.
+
+\begin{table}[htbp]
+\centering
+\caption{Động học huấn luyện kịch bản 10 Ngưỡng (Bước 10\%).}
+\label{tab:training_dynamics_10}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Epoch} & \textbf{Giai đoạn} & \textbf{Val Loss} & \textbf{Val Acc (\%)} & \textbf{Macro F1 (\%)} & $\sigma(t)$ \\
+\midrule
+1  & Warmup    & 1.4644 & 52.3\% & 43.6\% & 0.55 \\
+4  & Warmup    & 1.0913 & 70.4\% & 57.7\% & 0.49 \\
+5  & Fine-tune & 0.9679 & 72.0\% & 57.7\% & 0.48 \\
+11 & Fine-tune & 0.7690 & 78.6\% & 70.5\% & 0.40 \\
+16 & Fine-tune & \textbf{0.6623} & 80.3\% & 73.9\% & 0.33 \\
+28 & Fine-tune & 0.8583 & \textbf{83.6\%} & 75.6\% & 0.30 \\
+32 & Fine-tune & 0.8708 & 83.2\% & \textbf{76.4\%} & 0.30 \\
+\midrule
+\textbf{Final} & \textbf{Checkpoint} & \textbf{0.8569} & \textbf{83.22\%} & \textbf{76.41\%} & \textbf{0.30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Động học huấn luyện kịch bản 5 Ngưỡng (Bước 20\%).}
+\label{tab:training_dynamics_5}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{Epoch} & \textbf{Giai đoạn} & \textbf{Val Loss} & \textbf{Val Acc (\%)} & \textbf{Macro F1 (\%)} & $\sigma(t)$ \\
+\midrule
+1  & Warmup    & 1.0682 & 66.7\% & 53.7\% & 0.55 \\
+4  & Warmup    & 0.8563 & 78.5\% & 75.6\% & 0.49 \\
+5  & Fine-tune & 0.8006 & 83.5\% & 81.2\% & 0.48 \\
+9  & Fine-tune & 0.6677 & 83.8\% & 84.3\% & 0.43 \\
+13 & Fine-tune & 0.6588 & \textbf{85.1\%} & 82.4\% & 0.37 \\
+17 & Fine-tune & \textbf{0.5877} & 83.5\% & 83.7\% & 0.31 \\
+19 & Fine-tune & 0.6996 & 84.8\% & \textbf{84.3\%} & 0.30 \\
+\midrule
+\textbf{Final} & \textbf{Checkpoint} & \textbf{0.8820} & \textbf{84.82\%} & \textbf{84.26\%} & \textbf{0.30} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Đối sánh Lịch sử Phát triển 4 Thế hệ Mô hình}
+Bảng~\ref{tab:model_evolution} tổng hợp tiến trình phát triển hiệu năng qua các thế hệ nghiên cứu.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối sánh hiệu năng 4 thế hệ mô hình trên tập kiểm định.}
+\label{tab:model_evolution}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Thế hệ Mô hình} & \textbf{Top-1 (10 Lớp)} & \textbf{Top-1 (5 Lớp)} & \textbf{Macro F1 (5 Lớp)} \\
+\midrule
+Thế hệ 1 (Baseline B0) & 60.50\% & 75.20\% & 71.80\% \\
+Thế hệ 2 (EffNet-V2-S)  & 69.70\% & 79.50\% & 77.40\% \\
+Thế hệ 3 (Gaussian Loss)& 69.70\% & 80.60\% & 79.80\% \\
+\textbf{Thế hệ 4 (SOTA V4)} & \textbf{83.22\%} & \textbf{84.82\%} & \textbf{84.26\%} \\
+\midrule
+\textbf{Mức Cải tiến} & \textbf{+13.52\%} & \textbf{+4.22\%} & \textbf{+4.46\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+% MỤC 6: KẾT LUẬN
+% ==============================================================================
+\section{Kết luận (Conclusion)}
+Nghiên cứu đã đề xuất thành công hệ thống \textbf{Dual-Stream EfficientNet-V2-S SOTA V4.0} giải quyết trọn vẹn bài toán đánh giá độ chín chanh dây tím RP9. Bằng cách kết hợp tri thức sinh lý học sắc tố (Color Prior 5-D), cơ chế hợp nhất muộn (Late Fusion Concat) và hàm mất mát thu hẹp động học (Annealed Gaussian Loss), mô hình đạt độ chính xác Top-1 Exact Accuracy vượt trội $83.22\%$ (10 ngưỡng) và $84.82\%$ (5 ngưỡng). Hệ thống có kiến trúc tinh gọn, hoàn toàn khả thi để tích hợp vào dây chuyền phân loại tự động thời gian thực tại các nhà máy chế biến nông sản xuất khẩu.
+
+\end{document}

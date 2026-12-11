@@ -1,0 +1,214 @@
+{
+  "timestamp": "2026-08-30T17:53:57.294868",
+  "source_root": "/content/drive/MyDrive/Measure_RP9_Delivery",
+  "dest_root": "/content/drive/MyDrive/Measure_RP9_Delivery_Cropped",
+  "fixed_size": 1058,
+  "r_global": 459.74967553356197,
+  "half_window": 529,
+  "folder_reports": [
+    {
+      "folder": "Đo lần 2",
+      "total_images": 642,
+      "saved": 626,
+      "skipped_no_detection": 16,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3",
+      "total_images": 318,
+      "saved": 301,
+      "skipped_no_detection": 17,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 4",
+      "total_images": 120,
+      "saved": 105,
+      "skipped_no_detection": 15,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/0-10",
+      "total_images": 84,
+      "saved": 84,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/10-20",
+      "total_images": 98,
+      "saved": 98,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/20-30",
+      "total_images": 104,
+      "saved": 103,
+      "skipped_no_detection": 1,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/30-40",
+      "total_images": 37,
+      "saved": 35,
+      "skipped_no_detection": 2,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/40-50",
+      "total_images": 91,
+      "saved": 85,
+      "skipped_no_detection": 6,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/50-60",
+      "total_images": 42,
+      "saved": 42,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/60-70",
+      "total_images": 42,
+      "saved": 42,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/70-80",
+      "total_images": 12,
+      "saved": 12,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/80-90",
+      "total_images": 66,
+      "saved": 65,
+      "skipped_no_detection": 1,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 2/Đo lần 2/90-100",
+      "total_images": 66,
+      "saved": 60,
+      "skipped_no_detection": 6,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/40-50",
+      "total_images": 90,
+      "saved": 79,
+      "skipped_no_detection": 11,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/50-60",
+      "total_images": 42,
+      "saved": 42,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/60-70",
+      "total_images": 42,
+      "saved": 42,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/70-80",
+      "total_images": 12,
+      "saved": 12,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/80-90",
+      "total_images": 66,
+      "saved": 65,
+      "skipped_no_detection": 1,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 3/Đo lần 3/90-100",
+      "total_images": 66,
+      "saved": 61,
+      "skipped_no_detection": 5,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 4/Đo lần 4/70-80",
+      "total_images": 6,
+      "saved": 6,
+      "skipped_no_detection": 0,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 4/Đo lần 4/80-90",
+      "total_images": 48,
+      "saved": 44,
+      "skipped_no_detection": 4,
+      "errors": 0
+    },
+    {
+      "folder": "Đo lần 4/Đo lần 4/90-100",
+      "total_images": 66,
+      "saved": 55,
+      "skipped_no_detection": 11,
+      "errors": 0
+    }
+  ],
+  "skipped_images": [
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/20-30/IMG_4352.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/30-40/IMG_4227.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/30-40/IMG_4239.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3819.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3867.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3866.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3868.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3869.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/40-50/IMG_3870.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/80-90/IMG_3664.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3734.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3736.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3752.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3754.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3756.JPG",
+    "/content/rp9_cache_unzip/Đo lần 2/Đo lần 2/90-100/IMG_3759.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4115.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4116.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4118.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4119.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4163.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4162.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4164.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4167.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4192.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4207.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/40-50/IMG_4210.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/80-90/IMG_3962.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/90-100/IMG_3900.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/90-100/IMG_3902.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/90-100/IMG_3903.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/90-100/IMG_3906.JPG",
+    "/content/rp9_cache_unzip/Đo lần 3/Đo lần 3/90-100/IMG_3904.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/80-90/IMG_4694.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/80-90/IMG_4706.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/80-90/IMG_4709.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/80-90/IMG_4710.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4619.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4641.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4643.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4644.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4645.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4646.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4653.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4656.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4673.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4674.JPG",
+    "/content/rp9_cache_unzip/Đo lần 4/Đo lần 4/90-100/IMG_4680.JPG"
+  ]
+}

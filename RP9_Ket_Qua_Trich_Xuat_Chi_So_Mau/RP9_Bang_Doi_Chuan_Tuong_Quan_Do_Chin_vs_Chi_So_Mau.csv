@@ -1,0 +1,15 @@
+﻿Chỉ số Màu / Hình thái,Hệ số Pearson r,Hệ số Xác định R²,p-value Pearson,Hệ số Spearman ρ,Mức độ Tương quan
+Sắc độ a* (CIELAB),0.8841,0.7816,1.31e-212,0.9008,Rất chặt chẽ (|r| >= 0.85)
+Chỉ số Màu Vỏ Trái CCI,0.9388,0.8814,4.33e-297,0.9434,Rất chặt chẽ (|r| >= 0.85)
+Sắc tố Tím sẫm P_purple (%),0.8869,0.7866,7.73e-216,0.928,Rất chặt chẽ (|r| >= 0.85)
+Sắc tố Diệp lục P_green (%),-0.8034,0.6454,1.49e-145,-0.9022,Chặt chẽ (0.65 - 0.85)
+Độ chín Sắc tố Kỳ vọng (%),0.9043,0.8177,1.19e-237,0.9163,Rất chặt chẽ (|r| >= 0.85)
+Sắc tố Vàng P_yellow (%),-0.5196,0.27,1.76e-45,-0.5553,Trung bình
+Sắc tố Đỏ P_red (%),0.1998,0.0399,3.53e-07,0.3836,Yếu/Độc lập
+Sắc độ Bão hòa Chroma C*,0.3806,0.1449,1.85e-23,0.2907,Yếu/Độc lập
+Sắc độ b* (CIELAB),-0.3451,0.1191,2.63e-19,-0.3783,Yếu/Độc lập
+Độ sáng L* (CIELAB),0.2189,0.0479,2.27e-08,0.2235,Yếu/Độc lập
+Entropy Sắc thái Màu H(a*),0.6082,0.3699,6.83e-66,0.5928,Trung bình
+Chiều rộng CR (mm),-0.2379,0.0566,1.12e-09,-0.2477,Yếu/Độc lập
+Chiều cao Height (mm),0.0029,0.0,0.9412,-0.0413,Yếu/Độc lập
+Thể tích Volume (mL),-0.1097,0.012,0.0055,-0.122,Yếu/Độc lập

@@ -1,0 +1,51 @@
+{
+  "project_name": "RP9 Passion Fruit Computer Vision & Ripeness Classification",
+  "calibration_profile": "Standardized Laboratory Image Acquisition Chamber",
+  "version": "1.0",
+  "spatial_calibration": {
+    "scale_mm_per_pixel": 0.102,
+    "pixels_per_mm": 9.803921568627452,
+    "spatial_resolution_microns": 102.0,
+    "meter_per_pixel": 0.000102,
+    "pixels_per_meter": 9803.921568627453,
+    "standard_crop_frame": {
+      "width_px": 1024,
+      "height_px": 1024,
+      "width_mm": 104.448,
+      "height_mm": 104.448,
+      "frame_area_mm2": 10909.383936,
+      "half_window_px": 512,
+      "half_window_mm": 52.224
+    }
+  },
+  "conversion_formulas": {
+    "diameter_max_mm": "diameter_max_px * scale_mm_per_pixel",
+    "width_mm": "bbox_width_px * scale_mm_per_pixel",
+    "height_mm": "bbox_height_px * scale_mm_per_pixel",
+    "perimeter_mm": "contour_perimeter_px * scale_mm_per_pixel",
+    "projected_area_mm2": "contour_area_px2 * (scale_mm_per_pixel ** 2)",
+    "circularity": "(4 * pi * contour_area_px2) / (contour_perimeter_px ** 2)",
+    "estimated_volume_cm3": "(4.0 / 3.0) * pi * (width_mm / 2.0) * ((height_mm / 2.0) ** 2) / 1000.0"
+  },
+  "fruit_size_grading_standards": {
+    "VIP_Export": {
+      "min_diameter_mm": 80.0,
+      "description": "Quả chanh dây loại VIP (>80 mm, khối lượng >220 g)"
+    },
+    "Grade_1_Standard": {
+      "min_diameter_mm": 70.0,
+      "max_diameter_mm": 80.0,
+      "description": "Quả chanh dây loại 1 đạt chuẩn xuất khẩu tươi (70 - 80 mm, khối lượng 140 - 220 g)"
+    },
+    "Grade_2_Processing": {
+      "min_diameter_mm": 60.0,
+      "max_diameter_mm": 70.0,
+      "description": "Quả chanh dây loại 2 dành cho chế biến nước ép (60 - 70 mm, khối lượng 100 - 140 g)"
+    }
+  },
+  "ground_truth_correlation_protocol": {
+    "caliper_mae_tolerance_mm": 0.8,
+    "pearson_r_threshold": 0.93,
+    "reference_scale_type": "Fixed Grid 1mm Reference Ruler in LED 5500K Chamber"
+  }
+}
